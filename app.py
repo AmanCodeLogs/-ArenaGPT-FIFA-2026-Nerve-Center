@@ -3,8 +3,6 @@ import pandas as pd
 import google.generativeai as genai
 
 # Setup
-api_key = "AIzaSyCh5FEdGnH_jR0EEdVVc9od2UUh_zbicHM"
-genai.configure(api_key=api_key)
 api_key = st.secrets["GOOGLE_API_KEY"]
 genai.configure(api_key=api_key)
 
