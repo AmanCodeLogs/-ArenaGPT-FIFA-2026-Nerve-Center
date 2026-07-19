@@ -3,8 +3,15 @@ import pandas as pd
 import google.generativeai as genai
 
 # Setup
-api_key = st.secrets["GOOGLE_API_KEY"]
-genai.configure(api_key=api_key)
+try:
+    api_key = st.secrets["GOOGLE_API_KEY"]
+    genai.configure(api_key=api_key)
+except KeyError:
+    st.error("Missing Google API Key. Please configure it in Streamlit Cloud Secrets.")
+    st.stop()
+except Exception as e:
+    st.error(f"Failed to configure API: {e}")
+    st.stop()
 
 st.title("⚽ ArenaGPT: FIFA 2026 Nerve Center")
 
